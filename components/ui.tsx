@@ -154,13 +154,22 @@ export function GapCompare({
 export function TopicCard({
   title,
   items,
+  badge,
 }: {
   title: string;
   items: string[];
+  badge?: string;
 }) {
   return (
     <Card>
-      <h3 className="mb-3 text-sm font-bold text-slate-900">{title}</h3>
+      <div className="mb-3 flex flex-wrap items-center gap-2">
+        <h3 className="text-sm font-bold text-slate-900">{title}</h3>
+        {badge && (
+          <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-medium text-slate-600">
+            {badge}
+          </span>
+        )}
+      </div>
       <BulletList items={items} />
     </Card>
   );

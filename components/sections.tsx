@@ -36,9 +36,22 @@ export function OverviewSection() {
 
           <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
             {companyOverview.profile.map((item) => (
-              <div key={item.label} className="rounded-lg bg-slate-50 px-3 py-2.5">
+              <div
+                key={item.label}
+                className={`rounded-lg bg-slate-50 px-3 py-2.5 ${
+                  "wide" in item && item.wide ? "col-span-2 sm:col-span-3" : ""
+                }`}
+              >
                 <p className="text-[11px] font-medium text-slate-500">{item.label}</p>
-                <p className="mt-0.5 text-sm font-medium text-slate-900">{item.value}</p>
+                <p
+                  className={`mt-0.5 font-medium text-slate-900 ${
+                    "wide" in item && item.wide
+                      ? "break-all text-xs leading-relaxed sm:text-sm"
+                      : "text-sm"
+                  }`}
+                >
+                  {item.value}
+                </p>
               </div>
             ))}
           </div>
@@ -183,10 +196,20 @@ export function IssuesSection() {
 export function TopicsSection() {
   return (
     <Section id="topics" number={5} title="これから深掘りすべき論点">
-      <div className="grid gap-3 sm:grid-cols-2">
-        {deepDiveTopics.map((topic) => (
-          <TopicCard key={topic.title} {...topic} />
-        ))}
+      <div className="space-y-4">
+        <Card className="border-teal-200 bg-teal-50/40">
+          <p className="text-xs font-semibold text-teal-800">次回MTGで進めること</p>
+          <p className="mt-2 text-sm leading-relaxed text-teal-900">{deepDiveTopics.note.nextMtg}</p>
+        </Card>
+        <Card className="border-slate-200 bg-slate-50/60">
+          <p className="text-xs font-semibold text-slate-700">企画側に渡す深掘り論点</p>
+          <p className="mt-2 text-sm leading-relaxed text-slate-600">{deepDiveTopics.note.planning}</p>
+        </Card>
+        <div className="grid gap-3 sm:grid-cols-2">
+          {deepDiveTopics.topics.map((topic) => (
+            <TopicCard key={topic.title} {...topic} />
+          ))}
+        </div>
       </div>
     </Section>
   );
