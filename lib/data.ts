@@ -5,6 +5,34 @@ export const meta = {
   tagline: "採用導線の現状整理と理想像の共有",
 };
 
+export const officialLinks = {
+  homepage: {
+    label: "公式ホームページ",
+    url: "https://happinesslife-corp.studio.site/",
+  },
+  company: {
+    label: "会社概要（公式）",
+    url: "https://happinesslife-corp.studio.site/company",
+  },
+  about: {
+    label: "私たちについて（公式）",
+    url: "https://happinesslife-corp.studio.site/about",
+  },
+  telecom: {
+    label: "通信事業（公式）",
+    url: "https://happinesslife-corp.studio.site/1",
+  },
+  contact: {
+    label: "お問い合わせ（公式）",
+    url: "https://happinesslife-corp.studio.site/contact",
+  },
+  recruitment: {
+    label: "公式サイト（採用情報）",
+    url: "https://happinesslife-corp.studio.site/",
+    note: "採用専用ページは未整備のため、公式サイトトップへご案内しています。",
+  },
+};
+
 export const navItems = [
   { href: "#overview", label: "概要" },
   { href: "#market", label: "市場" },
@@ -18,9 +46,45 @@ export const navItems = [
 ];
 
 export const companyOverview = {
+  tagline: "人々の生活を前進させるために『HappinessLife』を創る",
   description:
-    "HappinessLife株式会社は、通信・携帯販売領域を中心に、出張販売イベント、店舗支援、販売研修、職業紹介などを行う会社。",
-  strengths: ["営業力", "接客力", "育成力"],
+    "HappinessLife株式会社は、通信・携帯販売領域を中心に、出張販売イベント、店舗支援、販売研修、職業紹介などを行う会社。サスティナブルな成長を通じて、関わるすべてのステークホルダーを豊かにすることを目指しています。",
+  profile: [
+    { label: "代表取締役", value: "柴田 智" },
+    { label: "設立", value: "2023年1月16日" },
+    { label: "資本金", value: "100万円" },
+    { label: "所在地", value: "千葉県船橋市習志野台4-67-14" },
+    { label: "電話", value: "090-3238-5485" },
+    { label: "メール", value: "happinesslife0116@gmail.com" },
+  ],
+  businesses: [
+    {
+      name: "通信事業",
+      description:
+        "au・UQ mobile・J:COM・楽天・SoftBank・Y!mobile・docomoなど大手キャリアのイベント運営・営業代行。集客からクロージングまで一貫支援し、店舗コンサル・スタッフ研修も提供。",
+    },
+    {
+      name: "eスポーツ事業",
+      description: "大会の企画・運営・動画配信までワンストップで対応。",
+    },
+    {
+      name: "暮らしサポート事業",
+      description: "スマホ操作支援、通信見直し、高齢者向けデジタルサポートなど。",
+    },
+    {
+      name: "買取事業",
+      description: "出張買取・郵送買取の2サービスを展開。",
+    },
+  ],
+  telecomServices: [
+    "イベント運営（企画立案から当日運営まで自社一貫）",
+    "人材ソリューション（代理店の集客・接客・販売力向上支援）",
+    "営業コンサルティング（キャリアショップ運営支援・販促コンサル）",
+    "ショップスタッフ向け営業研修・トークスキル研修・販売員研修",
+  ],
+  representativeNote:
+    "代表・柴田智氏は、店長・マネージャー経験を経て100回以上のイベントを企画・実施。全国キャリアショップでMNP半期2位の実績を持ち、代理店の収益・LTV向上に貢献。",
+  strengths: ["営業力", "接客力", "育成力", "イベント企画力", "現場対応力"],
   phase: "今後の事業成長に向けて、人材採用の強化が必要なフェーズ。",
 };
 

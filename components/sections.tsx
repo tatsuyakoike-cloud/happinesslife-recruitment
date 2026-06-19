@@ -1,5 +1,6 @@
 import {
   companyOverview,
+  officialLinks,
   currentStatus,
   marketContext,
   issues,
@@ -21,30 +22,95 @@ import {
   TopicCard,
   IssueCard,
   AgendaItem,
+  ExternalLink,
+  LinkCard,
 } from "@/components/ui";
 
 export function OverviewSection() {
   return (
     <Section id="overview" number={1} title="会社概要">
-      <Card>
-        <p className="text-sm leading-relaxed text-slate-700">{companyOverview.description}</p>
-        <div className="mt-4">
-          <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">強み</p>
-          <div className="mt-2 flex flex-wrap gap-2">
-            {companyOverview.strengths.map((s) => (
-              <span
-                key={s}
-                className="rounded-full bg-teal-100 px-3 py-1 text-xs font-medium text-teal-800"
-              >
-                {s}
-              </span>
+      <div className="space-y-4">
+        <Card>
+          <p className="text-sm font-semibold text-teal-800">{companyOverview.tagline}</p>
+          <p className="mt-3 text-sm leading-relaxed text-slate-700">{companyOverview.description}</p>
+
+          <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
+            {companyOverview.profile.map((item) => (
+              <div key={item.label} className="rounded-lg bg-slate-50 px-3 py-2.5">
+                <p className="text-[11px] font-medium text-slate-500">{item.label}</p>
+                <p className="mt-0.5 text-sm font-medium text-slate-900">{item.value}</p>
+              </div>
             ))}
           </div>
-        </div>
-        <p className="mt-4 rounded-xl bg-slate-50 px-3.5 py-2.5 text-sm text-slate-600">
-          {companyOverview.phase}
-        </p>
-      </Card>
+
+          <div className="mt-5">
+            <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">事業内容</p>
+            <div className="mt-3 space-y-3">
+              {companyOverview.businesses.map((biz) => (
+                <div key={biz.name} className="rounded-xl border border-slate-100 bg-slate-50/80 px-3.5 py-3">
+                  <p className="text-sm font-bold text-slate-900">{biz.name}</p>
+                  <p className="mt-1 text-xs leading-relaxed text-slate-600">{biz.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-5">
+            <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+              通信事業の主なサービス
+            </p>
+            <ul className="mt-2 space-y-1.5">
+              {companyOverview.telecomServices.map((s) => (
+                <li key={s} className="text-sm text-slate-700 before:mr-2 before:text-teal-500 before:content-['·']">
+                  {s}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <p className="mt-4 rounded-xl bg-slate-50 px-3.5 py-2.5 text-xs leading-relaxed text-slate-600">
+            {companyOverview.representativeNote}
+          </p>
+
+          <div className="mt-4">
+            <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">強み</p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {companyOverview.strengths.map((s) => (
+                <span
+                  key={s}
+                  className="rounded-full bg-teal-100 px-3 py-1 text-xs font-medium text-teal-800"
+                >
+                  {s}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <p className="mt-4 rounded-xl border border-teal-100 bg-teal-50/40 px-3.5 py-2.5 text-sm text-slate-700">
+            {companyOverview.phase}
+          </p>
+        </Card>
+
+        <Card>
+          <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-slate-500">関連リンク</p>
+          <div className="space-y-2">
+            <LinkCard {...officialLinks.homepage} />
+            <LinkCard {...officialLinks.company} />
+            <LinkCard {...officialLinks.about} />
+            <LinkCard {...officialLinks.telecom} />
+            <LinkCard {...officialLinks.recruitment} />
+            <LinkCard {...officialLinks.contact} />
+          </div>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <ExternalLink href={officialLinks.homepage.url} variant="button">
+              公式サイトへ
+            </ExternalLink>
+            <ExternalLink href={officialLinks.recruitment.url} variant="button-outline">
+              採用情報を見る
+            </ExternalLink>
+          </div>
+        </Card>
+      </div>
     </Section>
   );
 }
